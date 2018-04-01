@@ -4,6 +4,7 @@ You can get an API instance with the following method:
 ```java
 IPvPTimeAPI api = PvPTimeAPI.getAPI();
 ```
+You can't use PvPTime as a soft dependency using this method.
 
 ### Bukkit
 ```java
@@ -16,6 +17,17 @@ if(plugin != null && plugin instanceof PvPTimeBukkit) {
 ```
 
 ### Sponge
+Using the service manager:
+```java
+Optional<IPvPTimeAPI> optional = Sponge.getServiceManager().provide(IPvPTimeAPI.class);
+
+if(optional.isPresent()) {
+    IPvPTimeAPI pvptime = opt.get();
+    // Use the API
+}
+```
+
+Getting directly from the plugin instance:
 ```java
 Optional<PluginContainer> optional = Sponge.getPluginManager().getPlugin("pvptime");
 
