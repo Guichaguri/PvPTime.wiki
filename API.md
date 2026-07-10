@@ -7,6 +7,9 @@ IPvPTimeAPI api = PvPTimeAPI.getAPI();
 You can't use PvPTime as a soft dependency using this method.
 
 ### Bukkit
+
+Bukkit uses `String` to as the world identifier.
+
 ```java
 Plugin plugin = Bukkit.getServer().getPluginManager().getPlugin("PvPTime");
 
@@ -17,12 +20,15 @@ if(plugin != null && plugin instanceof PvPTimeBukkit) {
 ```
 
 ### Sponge
+
+Sponge uses `ResourceKey` to as the world identifier.
+
 Using the service manager:
 ```java
-Optional<IPvPTimeAPI> optional = Sponge.getServiceManager().provide(IPvPTimeAPI.class);
+Optional<IPvPTimeAPI> api = Sponge.server().serviceProvider().provide(IPvPTimeAPI.class);
 
-if(optional.isPresent()) {
-    IPvPTimeAPI pvptime = opt.get();
+if(api.isPresent()) {
+    IPvPTimeAPI<ResourceKey> pvptime = api.get();
     // Use the API
 }
 ```
@@ -34,23 +40,21 @@ Optional<PluginContainer> optional = Sponge.getPluginManager().getPlugin("pvptim
 if(optional.isPresent()) {
     Optional<?> plugin = optional.get().getInstance();
     if(plugin.isPresent() && plugin.get() instanceof PvPTimeSponge) {
-        IPvPTimeAPI<String> api = ((PvPTimeSponge)plugin.get()).getAPI();
+        IPvPTimeAPI<ResourceKey> api = ((PvPTimeSponge)plugin.get()).getAPI();
         // Use the API
     }
 }
 ```
 
-### Forge
+### NeoForge
+
+NeoForge uses `ResourceKey<Level>` to as the level identifier.
+
 ```java
-FMLInterModComms.sendFunctionMessage("pvptime", "api", APIRetriever.class.getName());
-```
-```java
-public class APIRetriever implements Function<IPvPTimeAPI<Integer>, Void> {
-    @Nullable
-    @Override
-    public Void apply(@Nullable IPvPTimeAPI<Integer> api) {
-        // Use the API
-        return null;
-    }
-}
+Function<IPvPTimeAPI<ResourceKey<Level>>, Void> func = (api) -> {
+    // Use the API
+    return null;
+};
+
+InterModComms.sendTo("pvptime", "api", () -> func);
 ```
