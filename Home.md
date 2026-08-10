@@ -1,5 +1,7 @@
 * [[Configuration|configuration]]
 * [[API|api]]
-* [PvPTime for Bukkit](https://www.curseforge.com/minecraft/bukkit-plugins/pvptime) (Spigot/Paper/etc)
-* [PvPTime for Sponge](https://ore.spongepowered.org/Guichaguri/PvPTime) (SpongeVanilla/SpongeForge/SpongeNeo)
-* [PvPTime for NeoForge](https://www.curseforge.com/minecraft/mc-mods/pvptime)
+* [Modrinth](https://modrinth.com/plugin/pvptime) (Fabric/NeoForge/Forge/Sponge/Bukkit/Spigot/Paper/etc)
+* [CurseForge (Mod)](https://www.curseforge.com/minecraft/mc-mods/pvptime) (Fabric/NeoForge/Forge)
+* [CurseForge (Plugin)](https://www.curseforge.com/minecraft/bukkit-plugins/pvptime) (Bukkit/Spigot/Paper/Folia/Purpur)
+* [Hangar](https://hangar.papermc.io/Guichaguri/PvPTime) (Bukkit/Spigot/Paper/Folia/Purpur)
+* [Sponge Ore](https://ore.spongepowered.org/Guichaguri/PvPTime) (SpongeVanilla/SpongeForge/SpongeNeo)
