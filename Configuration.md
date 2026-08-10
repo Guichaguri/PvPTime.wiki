@@ -3,7 +3,12 @@ The configuration for each "platform" is in a different format, but they all hav
 ### General
 Options for the whole server
 * `atLeastTwoPlayers` - Requires at least two players online to announce chat messages
-* `onlyMultiplayer` - (Forge only) Only announces in multiplayer servers (LAN and dedicated servers, but not single player)
+* `onlyMultiplayer` - (Fabric/NeoForge/Forge only) Only announces in multiplayer servers (LAN and dedicated servers, but not single player)
+* `enableWorldGuardIntegration` - (Bukkit only) Whether the WorldGuard integration is enabled
+* `enableTownyIntegration` - (Bukkit only) Whether the Towny integration is enabled
+* `enableFlagWarIntegration` - (Bukkit only) Whether the FlagWar integration is enabled
+* `enableSiegeWarIntegration` - (Bukkit only) Whether the SiegeWar integration is enabled
+* `enableRegionGuardIntegration` - (Sponge only) Whether the RegionGuard integration is enabled
 
 ### Default
 Default world options. These options will be applied to every newly created worlds/dimensions.
@@ -15,7 +20,7 @@ Every world/dimension has its own options set
 * `enabled` - Whether PvP time will be enabled for this world
 * `engineMode`
   * 1: Configurable total day time (Default)
-  * 2: Automatic check (Works on any custom dimension, Forge only)
+  * 2: Automatic check (Works on any custom dimension, Fabric/NeoForge/Forge only)
   * -1: PvP always disabled
   * -2: PvP always enabled
 * `totalDayTime` - The amount of time in ticks a day has (the vanilla overworld has 24000 ticks, only used for engine mode 1)
